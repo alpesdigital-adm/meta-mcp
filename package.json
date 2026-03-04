@@ -21,7 +21,11 @@
     "setup": "node scripts/setup-mcp.js",
     "setup:mcp": "node scripts/setup-mcp.js",
     "health-check": "node scripts/health-check.js",
-    "check": "node scripts/health-check.js"
+    "check": "node scripts/health-check.js",
+    "sync:initial": "tsx scripts/sheets-sync/index.ts --mode initial",
+    "sync:daily": "tsx scripts/sheets-sync/index.ts --mode daily",
+    "sync:today": "tsx scripts/sheets-sync/index.ts --mode today",
+    "sync:schedule": "tsx scripts/sheets-sync/index.ts --mode schedule"
   },
   "author": "Meta Ads MCP",
   "license": "MIT",
@@ -36,10 +40,13 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.2",
+    "@types/node-cron": "^3.0.11",
     "@vercel/kv": "^3.0.0",
     "@vercel/mcp-adapter": "^0.11.2",
     "dotenv": "^17.2.3",
+    "googleapis": "^171.4.0",
     "jose": "^6.1.3",
+    "node-cron": "^4.2.1",
     "node-fetch": "^3.3.2",
     "redis": "^5.10.0",
     "zod": "^3.25.76"
